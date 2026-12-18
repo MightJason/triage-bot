@@ -18,8 +18,6 @@ from .evaluate import DEFAULT_EVAL, evaluate
 from .github import GitHub, GitHubError, build_context
 from .triagers import ClaudeTriager, KeywordTriager, TriageError
 
-PRIORITY_ICON = {"P0": "🔴", "P1": "🟠", "P2": "🟡", "P3": "⚪"}
-
 
 def pick_triager(force_keywords: bool):
     if force_keywords:
@@ -36,7 +34,7 @@ def render_report(repo: str, results: list) -> str:
     for issue, d in results:
         dup = f" (dup of #{d.duplicate_of})" if d.duplicate_of else ""
         lines.append(
-            f"| {PRIORITY_ICON[d.priority]} {d.priority} | [#{issue.number}]({issue.url}) {issue.title}{dup} | {d.category} "
+            f"| {d.priority} | [#{issue.number}]({issue.url}) {issue.title}{dup} | {d.category} "
             f"| {d.area} | {('@' + d.suggested_owner) if d.suggested_owner else '-'} | {', '.join(d.labels) or '-'} "
             f"| {d.confidence:.0%} |"
         )
