@@ -6,6 +6,8 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+Example of the report format (illustrative):
+
 ```
 $ python -m triage run owner/repo
 
